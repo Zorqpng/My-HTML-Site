@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Merry Christmas ❤️</title>
+
+<style>
+    html, body {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        width: 100%;
+        font-family: 'Segoe UI', sans-serif;
+        background: radial-gradient(circle at top, #3b0a57, #160018);
+        overflow-x: hidden;
+        color: white;
+    }
+
+    .card {
+        position: relative;
+        z-index: 2;
+        width: 95%;
+        max-width: 400px;
+        margin: 20px auto;
+        background: rgba(255,255,255,0.12);
+        backdrop-filter: blur(10px);
+        border-radius: 22px;
+        padding: 15px;
+        text-align: center;
+        font-size: 0.85em; /* smaller for mobile */
+    }
+
+    @keyframes breathe {
+        0%,100% { transform: scale(1); }
+        50% { transform: scale(1.02); }
+    }
+
+    h1 {
+        font-size: 2em;
+        margin-bottom: 10px;
+        word-break: break-word;
+    }
+
+    .video-frame {
+        width: 100%;
+        max-height: 80vh; /* make sure video never exceeds screen height */
+        border-radius: 15px;
+        overflow: hidden;
+        border: 2px solid white;
+        margin: 10px 0;
+        animation: float 4s ease-in-out infinite;
+    }
+
+    .video-frame video {
+        width: 100%;
+        height: auto;
+        object-fit: contain;
+    }
+
+    .message {
+        font-size: 0.9em;
+        line-height: 1.4;
+        padding: 8px 5px;
+        position: relative;
+        z-index: 2;
+    }
+
+    /* FLOWERS UNDER MESSAGE */
+    #flower-container {
+        position: relative;
+        height: 80px;
+        margin-top: 10px;
+    }
+
+    .flower {
+        position: absolute;
+        font-size: 25px;
+        animation: grow 4s ease-out forwards, sway 3s ease-in-out infinite;
+        opacity: 0;
+    }
+
+    @keyframes grow {
+        0% { transform: scale(0.2) translateY(0); opacity: 0; }
+        100% { transform: scale(1) translateY(-50px); opacity: 1; }
+    }
+
+    @keyframes sway {
+        0%,100% { transform: rotate(-5deg); }
+        50% { transform: rotate(5deg); }
+    }
+
+    /* HEARTS */
+    .heart {
+        position: absolute;
+        font-size: 16px;
+        animation: rise 4s linear infinite;
+        color: pink;
+        opacity: 0.8;
+    }
+
+    @keyframes rise {
+        0% { transform: translateY(0) scale(0.8); opacity: 0; }
+        50% { opacity: 1; }
+        100% { transform: translateY(-120px) scale(1.2); opacity: 0; }
+    }
+
+    /* SNOW */
+    .snowflake {
+        position: absolute;
+        top: -10px;
+        color: white;
+        font-size: 12px;
+        opacity: 0.8;
+        animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+        to { transform: translateY(110vh); }
+    }
+
+    /* RESPONSIVE ADJUSTMENTS */
+    @media screen and (max-width: 500px) {
+        .card { font-size: 0.8em; padding: 10px; }
+        h1 { font-size: 1.8em; }
+        .flower { font-size: 20px; }
+        .heart { font-size: 14px; }
+        .video-frame { max-height: 60vh; border-width: 1.5px; }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>🎄 Merry Christmas ❤️</h1>
+
+    <div class="video-frame">
+        <video src="Us.mp4" autoplay loop controls></video>
+    </div>
+
+    <div class="message">
+        Even though we may not be walking side by side right now, I want you to know that the moments we shared will always remain some of the most precious in my life. You have been, without a doubt, the most beautiful gift I’ve ever received, a presence that brought happiness, love, and light into my world in ways I can never forget. Every laugh, every late night conversation, every little glance, those memories are treasures I’ll carry with me always. This Christmas, I hope you feel the love and happiness you deserve, and I hope the magic of this season reminds you of just how truly remarkable you are. My heart will always hold a special place for you, and no matter where life takes us, that will never change. ❤️
+        <div id="flower-container"></div>
+    </div>
+</div>
+
+<script>
+    /* FLOWERS */
+    const flowers = ["💜🌸","🤍🌷","❤️🌹"];
+    const flowerContainer = document.getElementById("flower-container");
+
+    for (let i = 0; i < 5; i++) {
+        const f = document.createElement("div");
+        f.className = "flower";
+        f.innerHTML = flowers[Math.floor(Math.random()*flowers.length)];
+        f.style.left = (i * 18 + 10) + "%";
+        f.style.bottom = "0px";
+        f.style.animationDelay = (i * 0.5) + "s";
+        flowerContainer.appendChild(f);
+    }
+
+    /* HEARTS ABOVE FLOWERS */
+    setInterval(() => {
+        const h = document.createElement("div");
+        h.className = "heart";
+        h.innerHTML = "❤️";
+        const flowerIndex = Math.floor(Math.random() * 5);
+        h.style.left = (flowerIndex * 18 + 10 + Math.random()*10 - 5) + "%";
+        h.style.bottom = (50 + Math.random()*40) + "px";
+        h.style.animationDuration = (3 + Math.random()*2) + "s";
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 5000);
+    }, 350);
+
+    /* SNOW */
+    setInterval(() => {
+        const s = document.createElement("div");
+        s.className = "snowflake";
+        s.innerHTML = "❄️";
+        s.style.left = Math.random()*100 + "vw";
+        s.style.animationDuration = (5 + Math.random()*5) + "s";
+        document.body.appendChild(s);
+        setTimeout(() => s.remove(), 12000);
+    }, 200);
+</script>
+
+</body>
+</html>
